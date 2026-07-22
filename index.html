@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Weather App | Open-Meteo</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="brand">
+        <img src="./assets/images/logo.svg" alt="Weather logo">
+        <h1>Weather Now</h1>
+      </div>
+
+      <div class="units-menu">
+        <label for="units-select">Units</label>
+        <select id="units-select" aria-label="Select units">
+          <option value="metric">Metric (°C, km/h, mm)</option>
+          <option value="imperial">Imperial (°F, mph, in)</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="search-panel" aria-labelledby="search-heading">
+        <div>
+          <p id="search-heading">How's the sky looking today?</p>
+          <p>Search for a city to view current and forecasted weather.</p>
+        </div>
+        <form id="weather-form" class="search-box">
+          <label class="sr-only" for="location-input">Search for a place</label>
+          <input id="location-input" class="search-input" type="search" placeholder="Search for a city, e.g., New York" autocomplete="off" aria-label="Search for a city">
+          <button class="search-button" type="submit">
+            <img src="./assets/images/icon-search.svg" alt="Search icon"> Search
+          </button>
+        </form>
+        <p id="status-message" role="status"></p>
+      </section>
+
+      <section class="current-card" aria-labelledby="current-weather-heading">
+        <div class="current-inner">
+          <div class="current-info">
+            <div class="location-block">
+              <strong id="current-location">Loading...</strong>
+              <p id="current-date">Please wait</p>
+            </div>
+            <div class="weather-icon">
+              <img id="current-icon" src="./assets/images/icon-sunny.webp" alt="Current weather icon">
+            </div>
+          </div>
+
+          <div class="weather-display">
+            <div class="weather-card">
+              <p class="weather-meta">Current temperature</p>
+              <p id="current-temp" class="temp-large">--°</p>
+              <p id="current-condition">Fetching weather</p>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <h3>Feels like</h3>
+                <p id="feels-like">--</p>
+              </div>
+              <div class="stat-card">
+                <h3>Humidity</h3>
+                <p id="humidity">--</p>
+              </div>
+              <div class="stat-card">
+                <h3>Wind</h3>
+                <p id="wind">--</p>
+              </div>
+              <div class="stat-card">
+                <h3>Precipitation</h3>
+                <p id="precipitation">--</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="daily-panel" aria-labelledby="daily-heading">
+        <h2 id="daily-heading">Daily forecast</h2>
+        <div id="daily-list" class="daily-list"></div>
+      </section>
+
+      <section class="hourly-panel" aria-labelledby="hourly-heading">
+        <h2 id="hourly-heading">Hourly forecast</h2>
+        <div id="day-selector" class="day-selector"></div>
+        <div id="hourly-list" class="hourly-list"></div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noreferrer">Frontend Mentor</a>.
+      Coded by <a href="#">Your Name Here</a>.
+    </footer>
+  </div>
+  <script src="./script.js" defer></script>
+</body>
+</html>
